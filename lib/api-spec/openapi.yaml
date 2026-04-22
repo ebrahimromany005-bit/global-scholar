@@ -3,34 +3,716 @@ info:
   # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: Global Scholar & Migration Guide API
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
-    description: Health operations
+  - name: opportunities
+  - name: countries
+  - name: applications
+  - name: documents
+  - name: saved
+  - name: resources
+  - name: chatbot
+  - name: stats
 paths:
   /healthz:
     get:
       operationId: healthCheck
       tags: [health]
       summary: Health check
-      description: Returns server health status
       responses:
         "200":
           description: Healthy
           content:
             application/json:
+              schema: { $ref: "#/components/schemas/HealthStatus" }
+
+  /opportunities:
+    get:
+      operationId: listOpportunities
+      tags: [opportunities]
+      summary: Search and filter opportunities (scholarships + migration programs)
+      parameters:
+        - name: q
+          in: query
+          schema: { type: string }
+        - name: type
+          in: query
+          description: scholarship | migration | all
+          schema: { type: string }
+        - name: country
+          in: query
+          schema: { type: string }
+        - name: field
+          in: query
+          schema: { type: string }
+        - name: degreeLevel
+          in: query
+          schema: { type: string }
+        - name: fundingType
+          in: query
+          schema: { type: string }
+        - name: language
+          in: query
+          schema: { type: string }
+        - name: sort
+          in: query
+          schema: { type: string }
+        - name: limit
+          in: query
+          schema: { type: integer, default: 20 }
+        - name: offset
+          in: query
+          schema: { type: integer, default: 0 }
+      responses:
+        "200":
+          description: Opportunity list
+          content:
+            application/json:
               schema:
-                $ref: "#/components/schemas/HealthStatus"
+                type: object
+                required: [items, total]
+                properties:
+                  items:
+                    type: array
+                    items: { $ref: "#/components/schemas/Opportunity" }
+                  total: { type: integer }
+
+  /opportunities/featured:
+    get:
+      operationId: getFeaturedOpportunities
+      tags: [opportunities]
+      summary: Featured/highlighted opportunities for home page
+      responses:
+        "200":
+          description: Featured list
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/Opportunity" }
+
+  /opportunities/recommended:
+    get:
+      operationId: getRecommendedOpportunities
+      tags: [opportunities]
+      summary: Smart recommendations based on user interests
+      parameters:
+        - name: interests
+          in: query
+          description: comma-separated interest tags (fields, countries)
+          schema: { type: string }
+      responses:
+        "200":
+          description: Recommended list
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/Opportunity" }
+
+  /opportunities/trending:
+    get:
+      operationId: getTrendingOpportunities
+      tags: [opportunities]
+      summary: Trending opportunities (most viewed/saved)
+      responses:
+        "200":
+          description: Trending list
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/Opportunity" }
+
+  /opportunities/deadlines:
+    get:
+      operationId: getUpcomingDeadlines
+      tags: [opportunities]
+      summary: Upcoming deadline calendar entries
+      responses:
+        "200":
+          description: Deadlines
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/DeadlineEntry" }
+
+  /opportunities/{id}:
+    get:
+      operationId: getOpportunity
+      tags: [opportunities]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Opportunity detail
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/OpportunityDetail" }
+
+  /opportunities/{id}/admission-chance:
+    get:
+      operationId: getAdmissionChance
+      tags: [opportunities]
+      summary: Heuristic admission probability indicator
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Probability
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/AdmissionChance" }
+
+  /countries:
+    get:
+      operationId: listCountries
+      tags: [countries]
+      summary: Countries with opportunity counts (for map and filters)
+      responses:
+        "200":
+          description: Country list
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/CountrySummary" }
+
+  /stats/overview:
+    get:
+      operationId: getStatsOverview
+      tags: [stats]
+      summary: Platform-wide stats for home page
+      responses:
+        "200":
+          description: Stats
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/StatsOverview" }
+
+  /stats/breakdown:
+    get:
+      operationId: getStatsBreakdown
+      tags: [stats]
+      summary: Counts grouped by type, region, field
+      responses:
+        "200":
+          description: Breakdown
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/StatsBreakdown" }
+
+  /applications:
+    get:
+      operationId: listApplications
+      tags: [applications]
+      parameters:
+        - name: clientId
+          in: query
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Applications
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/Application" }
+    post:
+      operationId: createApplication
+      tags: [applications]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/CreateApplicationBody" }
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Application" }
+
+  /applications/{id}:
+    patch:
+      operationId: updateApplication
+      tags: [applications]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/UpdateApplicationBody" }
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Application" }
+    delete:
+      operationId: deleteApplication
+      tags: [applications]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string }
+        - name: clientId
+          in: query
+          required: true
+          schema: { type: string }
+      responses:
+        "204": { description: Deleted }
+
+  /applications/summary:
+    get:
+      operationId: getApplicationsSummary
+      tags: [applications]
+      parameters:
+        - name: clientId
+          in: query
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Summary
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ApplicationsSummary" }
+
+  /documents:
+    get:
+      operationId: listDocuments
+      tags: [documents]
+      parameters:
+        - name: clientId
+          in: query
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Documents
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/UserDocument" }
+    post:
+      operationId: createDocument
+      tags: [documents]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/CreateDocumentBody" }
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/UserDocument" }
+
+  /documents/{id}:
+    delete:
+      operationId: deleteDocument
+      tags: [documents]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string }
+        - name: clientId
+          in: query
+          required: true
+          schema: { type: string }
+      responses:
+        "204": { description: Deleted }
+
+  /saved:
+    get:
+      operationId: listSaved
+      tags: [saved]
+      parameters:
+        - name: clientId
+          in: query
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Saved opportunities
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/Opportunity" }
+    post:
+      operationId: saveOpportunity
+      tags: [saved]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/SaveOpportunityBody" }
+      responses:
+        "201": { description: Saved }
+
+  /saved/{opportunityId}:
+    delete:
+      operationId: unsaveOpportunity
+      tags: [saved]
+      parameters:
+        - name: opportunityId
+          in: path
+          required: true
+          schema: { type: string }
+        - name: clientId
+          in: query
+          required: true
+          schema: { type: string }
+      responses:
+        "204": { description: Removed }
+
+  /resources:
+    get:
+      operationId: listResources
+      tags: [resources]
+      summary: Educational content (CV, interviews, country selection)
+      parameters:
+        - name: category
+          in: query
+          schema: { type: string }
+      responses:
+        "200":
+          description: Resources
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/Resource" }
+
+  /resources/{id}:
+    get:
+      operationId: getResource
+      tags: [resources]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Resource
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Resource" }
+
+  /chatbot/messages:
+    post:
+      operationId: sendChatMessage
+      tags: [chatbot]
+      summary: Send a message to ScholarBot
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/ChatMessageBody" }
+      responses:
+        "200":
+          description: Bot reply
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ChatReply" }
+
 components:
   schemas:
     HealthStatus:
       type: object
+      required: [status]
       properties:
+        status: { type: string }
+
+    Opportunity:
+      type: object
+      required:
+        [id, type, title, titleAr, country, countryCode, summary, summaryAr, fundingType, deadline, degreeLevel, field]
+      properties:
+        id: { type: string }
+        type: { type: string, description: "scholarship | migration" }
+        title: { type: string }
+        titleAr: { type: string }
+        organization: { type: string }
+        organizationAr: { type: string }
+        country: { type: string }
+        countryAr: { type: string }
+        countryCode: { type: string }
+        summary: { type: string }
+        summaryAr: { type: string }
+        fundingType: { type: string, description: "full | partial | tuition | stipend | visa | work" }
+        deadline: { type: string }
+        degreeLevel: { type: string }
+        field: { type: string }
+        fieldAr: { type: string }
+        duration: { type: string }
+        language: { type: string }
+        imageUrl: { type: string }
+        tags:
+          type: array
+          items: { type: string }
+        featured: { type: boolean }
+        difficulty: { type: string, description: "low | medium | high" }
+
+    OpportunityDetail:
+      allOf:
+        - $ref: "#/components/schemas/Opportunity"
+        - type: object
+          properties:
+            description: { type: string }
+            descriptionAr: { type: string }
+            eligibility:
+              type: array
+              items: { type: string }
+            eligibilityAr:
+              type: array
+              items: { type: string }
+            benefits:
+              type: array
+              items: { type: string }
+            benefitsAr:
+              type: array
+              items: { type: string }
+            requiredDocuments:
+              type: array
+              items: { type: string }
+            applicationSteps:
+              type: array
+              items: { type: string }
+            applicationStepsAr:
+              type: array
+              items: { type: string }
+            officialUrl: { type: string }
+            applicantsCount: { type: integer }
+            acceptanceRate: { type: number }
+
+    AdmissionChance:
+      type: object
+      required: [score, level, factors]
+      properties:
+        score: { type: number }
+        level: { type: string, description: "low | moderate | high" }
+        factors:
+          type: array
+          items: { type: string }
+
+    CountrySummary:
+      type: object
+      required: [code, name, nameAr, count, lat, lng]
+      properties:
+        code: { type: string }
+        name: { type: string }
+        nameAr: { type: string }
+        count: { type: integer }
+        scholarshipCount: { type: integer }
+        migrationCount: { type: integer }
+        lat: { type: number }
+        lng: { type: number }
+        flag: { type: string }
+
+    StatsOverview:
+      type: object
+      required: [totalOpportunities, totalCountries, totalScholarships, totalMigration, totalApplicants]
+      properties:
+        totalOpportunities: { type: integer }
+        totalCountries: { type: integer }
+        totalScholarships: { type: integer }
+        totalMigration: { type: integer }
+        totalApplicants: { type: integer }
+        successStories: { type: integer }
+
+    StatsBreakdown:
+      type: object
+      required: [byType, byField, byRegion, byDegreeLevel]
+      properties:
+        byType:
+          type: array
+          items:
+            type: object
+            required: [label, count]
+            properties:
+              label: { type: string }
+              labelAr: { type: string }
+              count: { type: integer }
+        byField:
+          type: array
+          items:
+            type: object
+            required: [label, count]
+            properties:
+              label: { type: string }
+              labelAr: { type: string }
+              count: { type: integer }
+        byRegion:
+          type: array
+          items:
+            type: object
+            required: [label, count]
+            properties:
+              label: { type: string }
+              labelAr: { type: string }
+              count: { type: integer }
+        byDegreeLevel:
+          type: array
+          items:
+            type: object
+            required: [label, count]
+            properties:
+              label: { type: string }
+              labelAr: { type: string }
+              count: { type: integer }
+
+    DeadlineEntry:
+      type: object
+      required: [opportunityId, title, titleAr, deadline, country, type]
+      properties:
+        opportunityId: { type: string }
+        title: { type: string }
+        titleAr: { type: string }
+        deadline: { type: string }
+        country: { type: string }
+        countryCode: { type: string }
+        type: { type: string }
+
+    Application:
+      type: object
+      required: [id, clientId, opportunityId, status, createdAt]
+      properties:
+        id: { type: string }
+        clientId: { type: string }
+        opportunityId: { type: string }
+        opportunityTitle: { type: string }
+        opportunityTitleAr: { type: string }
+        country: { type: string }
+        type: { type: string }
         status:
           type: string
-      required:
-        - status
+          description: "interested | preparing | submitted | interview | accepted | rejected"
+        progress: { type: integer }
+        notes: { type: string }
+        deadline: { type: string }
+        createdAt: { type: string }
+        updatedAt: { type: string }
 
+    CreateApplicationBody:
+      type: object
+      required: [clientId, opportunityId, status]
+      properties:
+        clientId: { type: string }
+        opportunityId: { type: string }
+        status: { type: string }
+        notes: { type: string }
+
+    UpdateApplicationBody:
+      type: object
+      required: [clientId]
+      properties:
+        clientId: { type: string }
+        status: { type: string }
+        progress: { type: integer }
+        notes: { type: string }
+
+    ApplicationsSummary:
+      type: object
+      required: [total, byStatus]
+      properties:
+        total: { type: integer }
+        byStatus:
+          type: array
+          items:
+            type: object
+            required: [status, count]
+            properties:
+              status: { type: string }
+              count: { type: integer }
+        upcomingDeadlines:
+          type: array
+          items: { $ref: "#/components/schemas/Application" }
+
+    UserDocument:
+      type: object
+      required: [id, clientId, name, type, createdAt]
+      properties:
+        id: { type: string }
+        clientId: { type: string }
+        name: { type: string }
+        type: { type: string, description: "cv | passport | transcript | letter | other" }
+        notes: { type: string }
+        sizeKb: { type: integer }
+        createdAt: { type: string }
+
+    CreateDocumentBody:
+      type: object
+      required: [clientId, name, type]
+      properties:
+        clientId: { type: string }
+        name: { type: string }
+        type: { type: string }
+        notes: { type: string }
+        sizeKb: { type: integer }
+
+    SaveOpportunityBody:
+      type: object
+      required: [clientId, opportunityId]
+      properties:
+        clientId: { type: string }
+        opportunityId: { type: string }
+
+    Resource:
+      type: object
+      required: [id, title, titleAr, category, summary, summaryAr]
+      properties:
+        id: { type: string }
+        category: { type: string, description: "cv | interview | country-selection | visa | language | finance" }
+        title: { type: string }
+        titleAr: { type: string }
+        summary: { type: string }
+        summaryAr: { type: string }
+        content: { type: string }
+        contentAr: { type: string }
+        readMinutes: { type: integer }
+        imageUrl: { type: string }
+
+    ChatMessageBody:
+      type: object
+      required: [message, language]
+      properties:
+        message: { type: string }
+        language: { type: string, description: "ar | en" }
+        conversationId: { type: string }
+
+    ChatReply:
+      type: object
+      required: [reply, conversationId, suggestions]
+      properties:
+        reply: { type: string }
+        conversationId: { type: string }
+        suggestions:
+          type: array
+          items: { type: string }
+        relatedOpportunities:
+          type: array
+          items: { $ref: "#/components/schemas/Opportunity" }
