@@ -33,7 +33,9 @@ See the `pnpm-workspace` skill for workspace structure, TypeScript setup, and pa
 - `artifacts/mockup-sandbox` — design preview server.
 
 ### Data
-- DB seeded via `pnpm --filter @workspace/scripts run seed`: 19 countries, 20 opportunities, 6 resources.
+- DB seeded via `pnpm --filter @workspace/scripts run seed`: **196 countries** (full ISO list with Arabic names + lat/lng/flag), **1,100+ opportunities**, 12 resources.
+- Opportunity catalog is composed of: (a) ~20 hand-curated real flagship programs (Fulbright, Chevening, DAAD, Erasmus Mundus, MEXT, Türkiye Bursları, Vanier, Eiffel, Knight-Hennessy, Rhodes, Gates Cambridge, KAUST, MBZUAI, Swiss Excellence, Holland, SISGP, GKS, CSC, ASEAN, Australia Awards), (b) per-destination templated entries (gov undergrad/masters/PhD scholarships, language programs, women-in-STEM, skilled work visas, post-study work, entrepreneur visas) for 40+ popular study destinations, (c) per-university scholarships across 200+ top universities (merit/international/PhD), (d) at least one general scholarship + one work pathway per remaining country.
+- Data files: `scripts/src/data/countries.ts`, `scripts/src/data/universities.ts`, `scripts/src/data/generator.ts`. Future external API integration (e.g. ETHIO scholarships APIs, IIE, Erasmus database, official immigration feeds) can plug into `buildAllOpportunities()` to enrich/replace templated entries.
 
 ### Frontend conventions
 - `useT()` from `src/lib/i18n.tsx` for translations (`STRINGS` dict + `pickLocalized`/`pickLocalizedArray` for object fields).
