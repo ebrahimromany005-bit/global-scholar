@@ -37,10 +37,9 @@ export default function CalendarPage() {
               {items?.map((d) => {
                 const days = differenceInDays(parseISO(d.deadline), new Date());
                 const title = lang === "ar" ? d.titleAr : d.title;
-                const country = lang === "ar" ? (d.countryAr ?? d.country) : d.country;
+                const country = d.country;
                 return (
-                  <Link key={d.opportunityId} href={`/opportunities/${d.opportunityId}`}>
-                    <a data-testid={`calendar-item-${d.opportunityId}`}>
+                  <Link key={d.opportunityId} href={`/opportunities/${d.opportunityId}`} data-testid={`calendar-item-${d.opportunityId}`}>
                       <Card className="p-4 hover-elevate flex items-center justify-between gap-3">
                         <div className="flex items-center gap-3 min-w-0">
                           <div className="size-12 rounded-lg bg-muted flex flex-col items-center justify-center shrink-0">
@@ -54,8 +53,7 @@ export default function CalendarPage() {
                         </div>
                         <Badge variant={days < 30 ? "destructive" : "secondary"} className="shrink-0">{days} {t("daysLeft")}</Badge>
                       </Card>
-                    </a>
-                  </Link>
+                    </Link>
                 );
               })}
             </div>

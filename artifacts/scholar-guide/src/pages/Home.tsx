@@ -15,6 +15,7 @@ import {
   useListResources,
   useListSaved,
   getGetRecommendedOpportunitiesQueryKey,
+  getListSavedQueryKey,
 } from "@workspace/api-client-react";
 import { OpportunityCard } from "@/components/OpportunityCard";
 import { Search, ArrowRight, Sparkles, MessageCircle, GraduationCap, Globe2, TrendingUp, Award, Calendar, BookOpen } from "lucide-react";
@@ -41,7 +42,7 @@ export default function Home() {
   const stats = useGetStatsOverview();
   const breakdown = useGetStatsBreakdown();
   const resources = useListResources();
-  const saved = useListSaved({ clientId }, { query: { enabled: !!clientId } });
+  const saved = useListSaved({ clientId }, { query: { enabled: !!clientId, queryKey: getListSavedQueryKey({ clientId }) } });
   const savedIds = new Set((saved.data ?? []).map((o) => o.id));
 
   const onSearch = (e: React.FormEvent) => {
@@ -115,8 +116,8 @@ export default function Home() {
             <StatCard icon={Globe2} label={t("countries")} value={stats.data.totalCountries} />
             <StatCard icon={Award} label={t("scholarships")} value={stats.data.totalScholarships} />
             <StatCard icon={TrendingUp} label={t("migration")} value={stats.data.totalMigration} />
-            <StatCard icon={Sparkles} label={t("totalApplicants")} value={stats.data.totalApplicants} />
-            <StatCard icon={Calendar} label={t("successStories")} value={stats.data.successStories} />
+            <StatCard icon={Sparkles} label={t("totalApplicants")} value={stats.data.totalApplicants ?? 0} />
+            <StatCard icon={Calendar} label={t("successStories")} value={stats.data.successStories ?? 0} />
           </div>
         </section>
       )}
@@ -189,10 +190,9 @@ export default function Home() {
             {deadlines.data?.slice(0, 6).map((d) => {
               const days = differenceInDays(parseISO(d.deadline), new Date());
               const title = lang === "ar" ? d.titleAr : d.title;
-              const country = lang === "ar" ? (d.countryAr ?? d.country) : d.country;
+              const country = d.country;
               return (
-                <Link key={d.opportunityId} href={`/opportunities/${d.opportunityId}`}>
-                  <a className="flex items-center justify-between gap-4 p-4 hover-elevate" data-testid={`deadline-${d.opportunityId}`}>
+                <Link key={d.opportunityId} href={`/opportunities/${d.opportunityId}`} className="flex items-center justify-between gap-4 p-4 hover-elevate" data-testid={`deadline-${d.opportunityId}`}>
                     <div className="flex items-center gap-3 min-w-0">
                       <div className="size-10 rounded-md bg-muted flex items-center justify-center text-sm font-semibold shrink-0">
                         {format(parseISO(d.deadline), "dd", { locale: lang === "ar" ? arLocale : undefined })}
@@ -205,8 +205,7 @@ export default function Home() {
                     <Badge variant={days < 30 ? "destructive" : "secondary"} className="shrink-0">
                       {days} {t("daysLeft")}
                     </Badge>
-                  </a>
-                </Link>
+                  </Link>
               );
             })}
           </div>
@@ -217,16 +216,14 @@ export default function Home() {
         <SectionHeader title={t("resourcesHighlight")} link="/resources" />
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {resources.data?.slice(0, 3).map((r) => (
-            <Link key={r.id} href={`/resources/${r.id}`}>
-              <a data-testid={`resource-${r.id}`}>
+            <Link key={r.id} href={`/resources/${r.id}`} data-testid={`resource-${r.id}`}>
                 <Card className="p-6 hover-elevate h-full">
                   <BookOpen className="size-6 text-[hsl(42,88%,58%)] mb-3" />
                   <h4 className="font-display font-bold text-lg mb-2">{pickLocalized(r, "title", lang)}</h4>
                   <p className="text-sm text-muted-foreground line-clamp-3">{pickLocalized(r, "summary", lang)}</p>
                   <div className="mt-4 text-xs text-muted-foreground">{r.readMinutes} {t("readMin")}</div>
                 </Card>
-              </a>
-            </Link>
+              </Link>
           ))}
         </div>
       </section>

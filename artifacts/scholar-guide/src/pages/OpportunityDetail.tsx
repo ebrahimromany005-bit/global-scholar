@@ -24,7 +24,7 @@ export default function OpportunityDetail() {
 
   const { data: opp, isLoading } = useGetOpportunity(id, { query: { queryKey: getGetOpportunityQueryKey(id), enabled: !!id } });
   const { data: chance } = useGetAdmissionChance(id, { query: { queryKey: getGetAdmissionChanceQueryKey(id), enabled: !!id } });
-  const saved = useListSaved({ clientId }, { query: { enabled: !!clientId } });
+  const saved = useListSaved({ clientId }, { query: { enabled: !!clientId, queryKey: getListSavedQueryKey({ clientId }) } });
   const isSaved = !!saved.data?.some((o) => o.id === id);
 
   const save = useSaveOpportunity({ mutation: { onSuccess: () => qc.invalidateQueries({ queryKey: getListSavedQueryKey({ clientId }) }) } });

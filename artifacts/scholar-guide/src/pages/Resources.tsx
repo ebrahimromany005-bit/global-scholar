@@ -52,8 +52,7 @@ export default function Resources() {
       <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
         {data?.map((r, i) => (
           <motion.div key={r.id} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.05 }}>
-            <Link href={`/resources/${r.id}`}>
-              <a data-testid={`resource-card-${r.id}`}>
+            <Link href={`/resources/${r.id}`} data-testid={`resource-card-${r.id}`}>
                 <Card className="p-6 hover-elevate h-full flex flex-col">
                   <Badge variant="secondary" className="self-start mb-3">{r.category}</Badge>
                   <h3 className="font-display font-bold text-xl mb-2 leading-tight">{pickLocalized(r, "title", lang)}</h3>
@@ -63,8 +62,7 @@ export default function Resources() {
                     <span className="font-semibold text-[hsl(42,88%,58%)]">{t("open")} →</span>
                   </div>
                 </Card>
-              </a>
-            </Link>
+              </Link>
           </motion.div>
         ))}
       </div>

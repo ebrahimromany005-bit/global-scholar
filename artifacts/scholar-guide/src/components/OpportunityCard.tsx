@@ -78,8 +78,7 @@ export function OpportunityCard({ opp, isSaved = false, compact = false }: { opp
       viewport={{ once: true }}
       transition={{ duration: 0.4 }}
     >
-      <Link href={`/opportunities/${opp.id}`}>
-        <a className="block h-full" data-testid={`card-opportunity-${opp.id}`}>
+      <Link href={`/opportunities/${opp.id}`} className="block h-full" data-testid={`card-opportunity-${opp.id}`}>
           <Card className="overflow-hidden h-full hover-elevate flex flex-col group">
             <div className={`relative ${compact ? "h-32" : "h-44"} overflow-hidden hero-gradient`}>
               <div className="absolute inset-0 opacity-30 mix-blend-overlay" style={{ background: "radial-gradient(circle at top right, hsl(42 88% 58%), transparent 60%)" }} />
@@ -143,8 +142,7 @@ export function OpportunityCard({ opp, isSaved = false, compact = false }: { opp
               </div>
             </div>
           </Card>
-        </a>
-      </Link>
+        </Link>
     </motion.div>
   );
 }

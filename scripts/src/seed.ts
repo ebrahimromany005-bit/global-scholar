@@ -59,7 +59,7 @@ interface Opp {
   acceptanceRate: number;
 }
 
-const COUNTRY_AR: Record<string, string> = Object.fromEntries(COUNTRIES.map((c) => [c.country ?? c.name, c.nameAr]));
+const COUNTRY_AR: Record<string, string> = Object.fromEntries(COUNTRIES.map((c) => [c.name, c.nameAr]));
 function ar(name: string): string {
   return COUNTRIES.find((c) => c.name === name)?.nameAr ?? name;
 }

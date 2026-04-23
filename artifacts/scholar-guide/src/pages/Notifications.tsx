@@ -61,8 +61,7 @@ export default function Notifications() {
 
       <Card className="divide-y divide-border">
         {items.map((it) => (
-          <Link key={it.id} href={it.link}>
-            <a className="flex items-start gap-3 p-4 hover-elevate" data-testid={`notif-${it.id}`}>
+          <Link key={it.id} href={it.link} className="flex items-start gap-3 p-4 hover-elevate" data-testid={`notif-${it.id}`}>
               <div className="size-10 rounded-lg bg-muted flex items-center justify-center shrink-0">
                 {it.type === "deadline" ? <Calendar className="size-5" /> : <Sparkles className="size-5 text-[hsl(42,88%,58%)]" />}
               </div>
@@ -71,8 +70,7 @@ export default function Notifications() {
                 <div className="text-sm text-muted-foreground truncate">{it.subtitle}</div>
               </div>
               <Badge variant={it.urgent ? "destructive" : "secondary"} className="shrink-0">{it.badge}</Badge>
-            </a>
-          </Link>
+            </Link>
         ))}
         {items.length === 0 && <div className="p-8 text-center text-sm text-muted-foreground">—</div>}
       </Card>

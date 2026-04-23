@@ -79,8 +79,7 @@ export function Layout({ children }: { children: ReactNode }) {
             </SheetContent>
           </Sheet>
 
-          <Link href="/">
-            <a className="flex items-center gap-2.5" data-testid="link-logo">
+          <Link href="/" className="flex items-center gap-2.5" data-testid="link-logo">
               <div className="size-9 rounded-lg gold-gradient flex items-center justify-center shadow-sm">
                 <GraduationCap className="size-5 text-[hsl(220,47%,12%)]" strokeWidth={2.5} />
               </div>
@@ -88,21 +87,18 @@ export function Layout({ children }: { children: ReactNode }) {
                 <div className="font-display font-extrabold text-base text-foreground">{t("appShort")}</div>
                 <div className="text-[10px] text-muted-foreground tracking-wide uppercase">{t("tagline")}</div>
               </div>
-            </a>
-          </Link>
+            </Link>
 
           <nav className="hidden lg:flex items-center gap-1 ms-6 flex-1">
             {NAV.map((n) => (
-              <Link key={n.to} href={n.to}>
-                <a
+              <Link key={n.to} href={n.to}
                   className={`px-3 py-2 rounded-md text-sm hover-elevate ${
                     isActive(n.to) ? "text-foreground font-semibold bg-muted" : "text-muted-foreground"
                   }`}
                   data-testid={`nav-${n.key}`}
                 >
                   {t(n.key)}
-                </a>
-              </Link>
+                </Link>
             ))}
           </nav>
 
@@ -166,17 +162,17 @@ export function Layout({ children }: { children: ReactNode }) {
           <div>
             <h4 className="font-semibold mb-3">{t("footerLinks")}</h4>
             <ul className="space-y-2 text-sm text-muted-foreground">
-              <li><Link href="/search"><a className="hover:text-foreground">{t("navSearch")}</a></Link></li>
-              <li><Link href="/map"><a className="hover:text-foreground">{t("navMap")}</a></Link></li>
-              <li><Link href="/calendar"><a className="hover:text-foreground">{t("navCalendar")}</a></Link></li>
-              <li><Link href="/chat"><a className="hover:text-foreground">{t("navChat")}</a></Link></li>
+              <li><Link href="/search" className="hover:text-foreground">{t("navSearch")}</Link></li>
+              <li><Link href="/map" className="hover:text-foreground">{t("navMap")}</Link></li>
+              <li><Link href="/calendar" className="hover:text-foreground">{t("navCalendar")}</Link></li>
+              <li><Link href="/chat" className="hover:text-foreground">{t("navChat")}</Link></li>
             </ul>
           </div>
           <div>
             <h4 className="font-semibold mb-3">{t("footerLearn")}</h4>
             <ul className="space-y-2 text-sm text-muted-foreground">
-              <li><Link href="/resources"><a className="hover:text-foreground">{t("resourcesTitle")}</a></Link></li>
-              <li><Link href="/profile"><a className="hover:text-foreground">{t("navProfile")}</a></Link></li>
+              <li><Link href="/resources" className="hover:text-foreground">{t("resourcesTitle")}</Link></li>
+              <li><Link href="/profile" className="hover:text-foreground">{t("navProfile")}</Link></li>
             </ul>
             <Tooltip>
               <TooltipTrigger asChild>
@@ -199,8 +195,7 @@ export function Layout({ children }: { children: ReactNode }) {
           {MOBILE_TABS.map((n) => {
             const Icon = n.icon;
             return (
-              <Link key={n.to} href={n.to}>
-                <a
+              <Link key={n.to} href={n.to}
                   className={`flex flex-col items-center gap-0.5 py-2 text-[10px] hover-elevate ${
                     isActive(n.to) ? "text-foreground font-semibold" : "text-muted-foreground"
                   }`}
@@ -208,8 +203,7 @@ export function Layout({ children }: { children: ReactNode }) {
                 >
                   <Icon className="size-5" />
                   {t(n.key)}
-                </a>
-              </Link>
+                </Link>
             );
           })}
         </div>

@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { useLocation } from "wouter";
-import { useListOpportunities, useListCountries, useListSaved } from "@workspace/api-client-react";
+import { useListOpportunities, useListCountries, useListSaved, getListSavedQueryKey } from "@workspace/api-client-react";
 import { OpportunityCard } from "@/components/OpportunityCard";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
@@ -23,7 +23,7 @@ export default function SearchPage() {
   const [location, setLocation] = useLocation();
   const clientId = useClientId();
   const countries = useListCountries();
-  const saved = useListSaved({ clientId }, { query: { enabled: !!clientId } });
+  const saved = useListSaved({ clientId }, { query: { enabled: !!clientId, queryKey: getListSavedQueryKey({ clientId }) } });
   const savedIds = new Set((saved.data ?? []).map((o) => o.id));
 
   const initialParams = useMemo(() => {

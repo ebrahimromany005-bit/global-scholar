@@ -35,8 +35,7 @@ export default function MapPage() {
               animate={{ opacity: 1, scale: 1 }}
               transition={{ delay: i * 0.04, duration: 0.3 }}
             >
-              <Link href={`/search?country=${c.code}`}>
-                <a data-testid={`country-${c.code}`}>
+              <Link href={`/search?country=${c.code}`} data-testid={`country-${c.code}`}>
                   <Card className="p-4 hover-elevate text-center bg-white/95">
                     <div className="text-3xl mb-1">{c.flag}</div>
                     <div className="font-semibold text-sm leading-tight">{lang === "ar" ? c.nameAr : c.name}</div>
@@ -44,8 +43,7 @@ export default function MapPage() {
                       <Badge variant="secondary" className="text-xs">{c.count}</Badge>
                     </div>
                   </Card>
-                </a>
-              </Link>
+                </Link>
             </motion.div>
           ))}
         </div>

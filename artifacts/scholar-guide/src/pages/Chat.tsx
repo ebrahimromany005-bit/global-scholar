@@ -95,15 +95,13 @@ export default function Chat() {
                     {it.related && it.related.length > 0 && (
                       <div className="space-y-1.5">
                         {it.related.map((r) => (
-                          <Link key={r.id} href={`/opportunities/${r.id}`}>
-                            <a><Card className="p-3 hover-elevate flex items-center justify-between gap-2">
+                          <Link key={r.id} href={`/opportunities/${r.id}`}><Card className="p-3 hover-elevate flex items-center justify-between gap-2">
                               <div className="min-w-0">
                                 <div className="font-semibold text-sm truncate">{lang === "ar" ? r.titleAr : r.title}</div>
                                 <div className="text-xs text-muted-foreground flex items-center gap-1"><MapPin className="size-3" /> {lang === "ar" ? (r.countryAr ?? r.country) : r.country}</div>
                               </div>
                               <Badge variant="secondary" className="shrink-0 text-xs">{fundingLabel(r.fundingType, lang)}</Badge>
-                            </Card></a>
-                          </Link>
+                            </Card></Link>
                         ))}
                       </div>
                     )}

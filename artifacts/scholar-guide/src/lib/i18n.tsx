@@ -262,33 +262,33 @@ export function useT() {
   return ctx;
 }
 
-export function pickLocalized<T extends Record<string, unknown>>(
-  obj: T | undefined,
+export function pickLocalized(
+  obj: object | undefined | null,
   baseKey: string,
   lang: Lang,
 ): string {
   if (!obj) return "";
+  const rec = obj as Record<string, unknown>;
   if (lang === "ar") {
-    const arKey = `${baseKey}Ar` as keyof T;
-    const v = obj[arKey];
+    const v = rec[`${baseKey}Ar`];
     if (typeof v === "string" && v.length > 0) return v;
   }
-  const v = obj[baseKey as keyof T];
+  const v = rec[baseKey];
   return typeof v === "string" ? v : "";
 }
 
-export function pickLocalizedArray<T extends Record<string, unknown>>(
-  obj: T | undefined,
+export function pickLocalizedArray(
+  obj: object | undefined | null,
   baseKey: string,
   lang: Lang,
 ): string[] {
   if (!obj) return [];
+  const rec = obj as Record<string, unknown>;
   if (lang === "ar") {
-    const arKey = `${baseKey}Ar` as keyof T;
-    const v = obj[arKey];
+    const v = rec[`${baseKey}Ar`];
     if (Array.isArray(v) && v.length > 0) return v as string[];
   }
-  const v = obj[baseKey as keyof T];
+  const v = rec[baseKey];
   return Array.isArray(v) ? (v as string[]) : [];
 }
 

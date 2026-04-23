@@ -118,15 +118,13 @@ export default function Applications() {
               const days = a.deadline ? differenceInDays(parseISO(a.deadline), new Date()) : null;
               const title = lang === "ar" ? a.opportunityTitleAr ?? a.opportunityTitle : a.opportunityTitle;
               return (
-                <Link key={a.id} href={`/opportunities/${a.opportunityId}`}>
-                  <a className="flex items-center justify-between p-4 hover-elevate">
+                <Link key={a.id} href={`/opportunities/${a.opportunityId}`} className="flex items-center justify-between p-4 hover-elevate">
                     <div>
                       <div className="font-semibold">{title}</div>
                       <div className="text-xs text-muted-foreground">{a.country}</div>
                     </div>
                     {days !== null && days >= 0 && <Badge variant={days < 30 ? "destructive" : "secondary"}>{days} {t("daysLeft")}</Badge>}
-                  </a>
-                </Link>
+                  </Link>
               );
             })}
           </Card>
@@ -145,7 +143,7 @@ function SummaryCard({ label, value }: { label: string; value: number | string }
   );
 }
 
-function AppCard({ app, onUpdate, onDelete }: { app: { id: string; opportunityId: string; opportunityTitle?: string; opportunityTitleAr?: string; status: string; progress: number; notes?: string; deadline?: string; country?: string }; onUpdate: (p: { status?: string; progress?: number; notes?: string }) => void; onDelete: () => void }) {
+function AppCard({ app, onUpdate, onDelete }: { app: { id: string; opportunityId: string; opportunityTitle?: string; opportunityTitleAr?: string; status: string; progress?: number; notes?: string; deadline?: string; country?: string }; onUpdate: (p: { status?: string; progress?: number; notes?: string }) => void; onDelete: () => void }) {
   const { t, lang } = useT();
   const [editOpen, setEditOpen] = useState(false);
   const [status, setStatus] = useState(app.status);
@@ -154,12 +152,10 @@ function AppCard({ app, onUpdate, onDelete }: { app: { id: string; opportunityId
 
   return (
     <div className="rounded-md border border-border p-3 bg-card">
-      <Link href={`/opportunities/${app.opportunityId}`}>
-        <a className="block">
+      <Link href={`/opportunities/${app.opportunityId}`} className="block">
           <h4 className="font-semibold text-sm leading-tight mb-1 line-clamp-2">{title}</h4>
           {app.country && <div className="text-xs text-muted-foreground mb-2">{app.country}</div>}
-        </a>
-      </Link>
+        </Link>
       <Progress value={app.progress} className="h-1.5 mb-2" />
       {app.notes && <p className="text-xs text-muted-foreground line-clamp-2 mb-2">{app.notes}</p>}
       <div className="flex gap-1">

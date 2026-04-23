@@ -1,6 +1,6 @@
 import { useT } from "@/lib/i18n";
 import { useClientId, useInterests } from "@/hooks/useClientId";
-import { useListSaved, useListCountries, useGetStatsBreakdown } from "@workspace/api-client-react";
+import { useListSaved, useListCountries, useGetStatsBreakdown, getListSavedQueryKey } from "@workspace/api-client-react";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -12,7 +12,7 @@ export default function Profile() {
   const { t, lang, toggleLang } = useT();
   const clientId = useClientId();
   const { interests, toggle } = useInterests();
-  const saved = useListSaved({ clientId }, { query: { enabled: !!clientId } });
+  const saved = useListSaved({ clientId }, { query: { enabled: !!clientId, queryKey: getListSavedQueryKey({ clientId }) } });
   const countries = useListCountries();
   const breakdown = useGetStatsBreakdown();
 
