@@ -105,14 +105,16 @@ export function Layout({ children }: { children: ReactNode }) {
           <div className="flex-1 lg:flex-none" />
 
           <Button
-            variant="outline"
+            variant="default"
             size="sm"
             onClick={toggleLang}
-            className="gap-1.5"
+            className="gap-1.5 font-semibold"
             data-testid="button-lang-toggle"
+            title={lang === "ar" ? "Switch to English" : "التبديل إلى العربية"}
+            aria-label={lang === "ar" ? "Switch to English" : "التبديل إلى العربية"}
           >
             <Globe className="size-4" />
-            {lang === "ar" ? "EN" : "ع"}
+            {lang === "ar" ? "English" : "العربية"}
           </Button>
 
           <Link href="/notifications">

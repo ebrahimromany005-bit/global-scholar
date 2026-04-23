@@ -226,17 +226,17 @@ const LanguageContext = createContext<LanguageContextValue | null>(null);
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
   const [lang, setLangState] = useState<Lang>(() => {
-    if (typeof window === "undefined") return "en";
-    const stored = window.localStorage.getItem("sg_lang");
+    if (typeof window === "undefined") return "ar";
+    const stored = window.localStorage.getItem("sg_lang_v2");
     if (stored === "ar" || stored === "en") return stored;
-    return "en";
+    return "ar";
   });
 
   useEffect(() => {
     const html = document.documentElement;
     html.setAttribute("lang", lang);
     html.setAttribute("dir", lang === "ar" ? "rtl" : "ltr");
-    window.localStorage.setItem("sg_lang", lang);
+    window.localStorage.setItem("sg_lang_v2", lang);
   }, [lang]);
 
   const value = useMemo<LanguageContextValue>(
